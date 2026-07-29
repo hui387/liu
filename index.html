@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>刘俊伶 · 个人简历</title>
+  <style>
+    /* ==================== CSS Variables ==================== */
+    :root {
+      --primary: #7C3AED;
+      --primary-light: #A78BFA;
+      --primary-dark: #5B21B6;
+      --accent: #F59E0B;
+      --accent-light: #FCD34D;
+      --bg: #FAFAFA;
+      --bg-card: #FFFFFF;
+      --text: #1F2937;
+      --text-secondary: #6B7280;
+      --text-muted: #9CA3AF;
+      --border: #E5E7EB;
+      --shadow: rgba(124, 58, 237, 0.08);
+      --shadow-hover: rgba(124, 58, 237, 0.18);
+      --radius: 16px;
+      --radius-sm: 8px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --max-width: 1120px;
+      --nav-height: 68px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0F0F1A;
+      --bg-card: #1A1A2E;
+      --text: #EDEDF0;
+      --text-secondary: #A0A0B8;
+      --text-muted: #6B6B85;
+      --border: #2D2D44;
+      --shadow: rgba(0, 0, 0, 0.3);
+      --shadow-hover: rgba(124, 58, 237, 0.25);
+    }
+
+    /* ==================== Reset & Base ==================== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background var(--transition), color var(--transition);
+      padding-top: var(--nav-height);
+      min-height: 100vh;
+    }
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    a:hover {
+      color: var(--primary-dark);
+    }
+
+    /* ==================== Navigation ==================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    [data-theme="dark"] .navbar {
+      background: rgba(15, 15, 26, 0.78);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .navbar-brand span {
+      color: var(--text);
+    }
+    .navbar-brand .accent {
+      color: var(--accent);
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      list-style: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .navbar-links a {
+      color: var(--text-secondary);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .navbar-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width var(--transition);
+    }
+    .navbar-links a:hover {
+      color: var(--text);
+    }
+    .navbar-links a:hover::after {
+      width: 100%;
+    }
+
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      transition: background var(--transition), color var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .nav-btn:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+    .nav-btn.print-btn {
+      font-size: 1rem;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background: var(--text);
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+
+    @media (max-width: 768px) {
+      .navbar-links {
+        display: none;
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        padding: 20px 28px;
+        gap: 14px;
+        box-shadow: 0 12px 40px var(--shadow);
+      }
+      .navbar-links.open {
+        display: flex;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .navbar {
+        padding: 0 16px;
+      }
+    }
+
+    /* ==================== Container ==================== */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    /* ==================== Hero ==================== */
+    .hero {
+      padding: 48px 0 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+    }
+    .hero-left {
+      flex: 1;
+      min-width: 280px;
+    }
+    .hero-avatar {
+      flex-shrink: 0;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--primary-light);
+      box-shadow: 0 8px 24px var(--shadow-hover);
+      transition: var(--transition);
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #fff;
+      font-weight: 600;
+      user-select: none;
+    }
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-avatar:hover {
+      transform: scale(1.02);
+      border-color: var(--primary);
+    }
+    .hero-title {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    .hero-title .highlight {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-top: 8px;
+    }
+    .hero-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-top: 6px;
+    }
+    .hero-contact a,
+    .hero-contact span {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-contact .copy-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: background var(--transition);
+    }
+    .hero-contact .copy-btn:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .hero-badges .badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .hero-badges .badge:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* ==================== Highlights ==================== */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      padding: 16px 0 32px;
+    }
+    .highlight-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+    .highlight-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px var(--shadow-hover);
+      border-color: var(--primary-light);
+    }
+    .highlight-card .number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .highlight-card .label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* ==================== Section ==================== */
+    .section {
+      padding: 40px 0 16px;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title .line {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(to right, var(--border), transparent);
+    }
+
+    /* ==================== Tabs ==================== */
+    .tabs-container {
+      margin-top: 8px;
+    }
+    .tabs-header {
+      display: flex;
+      gap: 4px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0;
+      flex-wrap: wrap;
+    }
+    .tabs-header button {
+      background: transparent;
+      border: none;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: var(--transition);
+      font-family: var(--font);
+      margin-bottom: -2px;
+    }
+    .tabs-header button:hover {
+      color: var(--text);
+    }
+    .tabs-header button[aria-selected="true"] {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .tabs-panel {
+      display: none;
+      padding-top: 24px;
+      animation: fadeIn 0.25s ease;
+    }
+    .tabs-panel[aria-hidden="false"] {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==================== Cards ==================== */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .card-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      transition: var(--transition);
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+    .card-item:hover {
+      box-shadow: 0 8px 28px var(--shadow-hover);
+      transform: translateY(-2px);
+      border-color: var(--primary-light);
+    }
+    .card-item .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 16px;
+      margin-bottom: 8px;
+    }
+    .card-item .header .title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .card-item .header .org {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .card-item .header .date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .card-item ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+    .card-item ul li {
+      padding: 4px 0 4px 20px;
+      position: relative;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+    .card-item ul li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .card-item .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .card-item .tags .tag {
+      background: var(--border);
+      color: var(--text-secondary);
+      padding: 2px 12px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    /* ==================== Projects Grid ==================== */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      transition: var(--transition);
+      box-shadow: 0 2px 8px var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px var(--shadow-hover);
+      border-color: var(--primary-light);
+    }
+    .project-card .name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .project-card .role {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .project-card .desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin: 8px 0 12px;
+      flex: 1;
+    }
+    .project-card .tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+    .project-card .tech span {
+      background: var(--border);
+      padding: 2px 12px;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* ==================== Skills ==================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .skill-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      transition: var(--transition);
+    }
+    .skill-group:hover {
+      border-color: var(--primary-light);
+    }
+    .skill-group .group-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+    .skill-group .items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .skill-group .items .pill {
+      background: var(--border);
+      padding: 2px 14px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .skill-group .items .pill:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* ==================== Education & Cert (竖排) ==================== */
+    .edu-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .edu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      transition: var(--transition);
+      width: 100%;
+    }
+    .edu-card:hover {
+      border-color: var(--primary-light);
+      box-shadow: 0 4px 16px var(--shadow-hover);
+    }
+    .edu-card .school {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .edu-card .major {
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+    .edu-card .period {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .edu-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 0;
+    }
+    .edu-card ul li {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      padding: 2px 0 2px 18px;
+      position: relative;
+    }
+    .edu-card ul li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .certs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .certs .cert-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      width: 100%;
+    }
+    .certs .cert-item:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* --- 证书图片展示 --- */
+    .cert-images {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .cert-image-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      width: 160px;
+      transition: var(--transition);
+      box-shadow: 0 2px 6px var(--shadow);
+      text-align: center;
+    }
+    .cert-image-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px var(--shadow-hover);
+      border-color: var(--primary-light);
+    }
+    .cert-image-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+      background: #fff;
+    }
+    .cert-image-item .label {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+    }
+
+    /* ==================== Interests (竖排) ==================== */
+    .interests-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .interest-tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      box-shadow: 0 2px 6px var(--shadow);
+      width: 100%;
+    }
+    .interest-tag:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* --- 绘画作品画廊 --- */
+    .painting-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .painting-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      width: 200px;
+      transition: var(--transition);
+      box-shadow: 0 2px 6px var(--shadow);
+      text-align: center;
+    }
+    .painting-item:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 8px 20px var(--shadow-hover);
+      border-color: var(--primary-light);
+    }
+    .painting-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      background: #fff;
+    }
+    .painting-item .label {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+    }
+
+    /* ==================== Footer ==================== */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 16px;
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .back-top {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font);
+    }
+    .back-top:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* ==================== Print ==================== */
+    @media print {
+      body {
+        padding-top: 0;
+        background: #fff;
+        color: #111;
+      }
+      .navbar,
+      .navbar-actions,
+      .nav-btn,
+      .hamburger,
+      .back-top,
+      .footer .back-top {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 20px 32px;
+      }
+      .card-item,
+      .project-card,
+      .edu-card,
+      .skill-group,
+      .highlight-card,
+      .hero-avatar,
+      .cert-image-item,
+      .painting-item {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        transform: none !important;
+        background: #fff !important;
+      }
+      .hero-title .highlight {
+        -webkit-text-fill-color: #7C3AED;
+        background: none;
+        color: #7C3AED;
+      }
+      .tabs-panel {
+        display: block !important;
+        animation: none !important;
+      }
+      .tabs-header button {
+        display: none;
+      }
+      .tabs-panel[aria-hidden="false"] {
+        display: block !important;
+      }
+      .tabs-panel {
+        padding-top: 8px !important;
+      }
+      .project-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .highlights {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .section {
+        padding: 16px 0 8px;
+      }
+      [data-theme="dark"] {
+        --bg: #fff;
+        --bg-card: #fff;
+        --text: #111;
+        --text-secondary: #333;
+        --text-muted: #666;
+        --border: #ddd;
+      }
+    }
+
+    /* ==================== Utility ==================== */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-light);
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary);
+    }
+
+    /* 图片加载失败占位 */
+    .cert-image-item img::after,
+    .painting-item img::after {
+      content: "🖼️";
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--text-muted);
+      font-size: 2rem;
+      background: var(--bg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="navbar" role="navigation" aria-label="主导航">
+    <div class="navbar-brand">
+      <span>刘</span><span class="accent">·</span><span>俊伶</span>
+    </div>
+    <ul class="navbar-links" id="navLinks" role="menubar">
+      <li role="none"><a href="#section-hero" role="menuitem">简介</a></li>
+      <li role="none"><a href="#section-experience" role="menuitem">经历</a></li>
+      <li role="none"><a href="#section-projects" role="menuitem">项目</a></li>
+      <li role="none"><a href="#section-skills" role="menuitem">技能</a></li>
+      <li role="none"><a href="#section-education" role="menuitem">教育</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="nav-btn" id="themeToggle" aria-label="切换主题"><span id="themeIcon">🌙</span></button>
+      <button class="nav-btn print-btn" id="printBtn" aria-label="打印简历">🖨️</button>
+      <button class="hamburger" id="hamburger" aria-label="菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="container" id="app">
+
+    <!-- Hero -->
+    <section class="hero" id="section-hero">
+      <div class="hero-top">
+        <div class="hero-left">
+          <h1 class="hero-title">刘俊伶 <span class="highlight">·</span> 准大一</h1>
+          <p class="hero-sub" id="heroBio"></p>
+          <div class="hero-contact" id="heroContact"></div>
+          <div class="hero-badges" id="heroBadges"></div>
+        </div>
+        <div class="hero-avatar" aria-label="头像">
+          <img src="c.jpg" alt="刘俊伶头像" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <div class="highlights" id="highlights"></div>
+
+    <!-- Experience -->
+    <section class="section" id="section-experience">
+      <div class="section-title"><span>📋 经历</span><span class="line"></span></div>
+      <div class="tabs-container" id="expTabs">
+        <div class="tabs-header" role="tablist" aria-label="经历分类"></div>
+        <div class="tabs-panels" id="expPanels"></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="section-projects">
+      <div class="section-title"><span>🚀 项目</span><span class="line"></span></div>
+      <div class="tabs-container" id="projTabs">
+        <div class="tabs-header" role="tablist" aria-label="项目分类"></div>
+        <div class="tabs-panels" id="projPanels"></div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="section-skills">
+      <div class="section-title"><span>🧰 技能</span><span class="line"></span></div>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <!-- Education & Certificates -->
+    <section class="section" id="section-education">
+      <div class="section-title"><span>🎓 教育 & 证书</span><span class="line"></span></div>
+      <div class="edu-grid" id="eduGrid"></div>
+      <div class="certs" id="certsList"></div>
+      <!-- 证书图片 -->
+      <div class="cert-images">
+        <div class="cert-image-item">
+          <img src="a.jpg" alt="高级人工智能训练师证书" />
+          <div class="label">高级AI训练师</div>
+        </div>
+        <div class="cert-image-item">
+          <img src="b.jpg" alt="初级人工智能训练师证书" />
+          <div class="label">初级AI训练师</div>
+        </div>
+        <div class="cert-image-item">
+          <img src="g.jpg" alt="荣誉证书" />
+          <div class="label">荣誉证书</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interests -->
+    <section class="section" id="section-interests">
+      <div class="section-title"><span>🎨 个人画像</span><span class="line"></span></div>
+      <div class="interests-grid" id="interestsGrid"></div>
+      <!-- 绘画作品 -->
+      <div class="painting-gallery">
+        <div class="painting-item">
+          <img src="d.jpg" alt="绘画作品 1" />
+          <div class="label">绘画作品</div>
+        </div>
+        <div class="painting-item">
+          <img src="e.jpg" alt="绘画作品 2" />
+          <div class="label">绘画作品</div>
+        </div>
+        <div class="painting-item">
+          <img src="f.jpg" alt="绘画作品 3" />
+          <div class="label">绘画作品</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>© 2026 刘俊伶 · 永远好奇，永远谦逊，永远进步</span>
+      <button class="back-top" id="backTop">↑ 回到顶部</button>
+    </footer>
+
+  </main>
+
+  <script>
+    // ============================================================
+    // DATA (完全基于输入简历)
+    // ============================================================
+    const resume = {
+      name: '刘俊伶',
+      contact: {
+        phone: '18537540998',
+        email: 'zhiqiu_0403@qq.com',
+        website: '',
+        github: '',
+        linkedin: '',
+        address: '西南大学（北碚校区）'
+      },
+      bio: '从理科转入文科的勇敢抉择者，非典型文科生。西南大学地理科学师范准大一，AI训练师，家教老师，独立开发者。始终保持好奇，在跨界中持续生长。',
+      badges: ['阿里达摩院AI训练师双认证', '理科转文科', '独立开发者', '家教老师'],
+      highlights: [
+        { number: '理科→文科', label: '勇敢抉择 · 坚定热爱' },
+        { number: '60+ 小时', label: '家教累计授课' },
+        { number: '双认证', label: '阿里达摩院AI训练师' },
+        { number: '10 分', label: '数学小组均分提升' },
+        { number: '20+ 本/年', label: '年均阅读量' }
+      ],
+      experience: [{
+        category: '工作/实习',
+        items: [{
+          title: '独立家教',
+          org: '自营',
+          date: '2026年7月 – 至今',
+          details: [
+            '面向初中生提供语文、英语一对一辅导，通过摸底测试精准定位薄弱环节，针对性设计教学方案，累计授课60+小时',
+            '建立作业批改与阶段测评的反馈机制，获家长主动转介绍',
+            '独立完成课程资料编纂、课后答疑与学情同步等全流程运营'
+          ],
+          tags: ['教学', '沟通', '课程设计']
+        }]
+      }, {
+        category: '校园经历',
+        items: [{
+          title: '数学小组组长',
+          org: '平顶山一中清北班',
+          date: '2025年9月 – 2026年6月',
+          details: [
+            '每周主持专题研讨，带领5-8名成员开展函数、数列、解析几何等核心章节的知识梳理与难点攻关',
+            '统筹编写系统化讲义12份，面向全班进行公开课讲解',
+            '通过任务拆解与分工协作，小组成员数学平均分提升10分'
+          ],
+          tags: ['团队管理', '课程设计', '公开演讲']
+        }, {
+          title: '英语课代表',
+          org: '平顶山一中清北班',
+          date: '2024年9月 – 2026年6月',
+          details: [
+            '负责早晚读领读、作业收发与教师教学辅助，组织班级英语学习活动',
+            '搭建师生沟通桥梁，积极营造班级英语学习氛围'
+          ],
+          tags: ['沟通', '组织']
+        }, {
+          title: '养老院志愿服务',
+          org: '志愿者',
+          date: '寒暑假',
+          details: [
+            '参与探访服务，协助活动策划与现场执行，服务老人20+人次',
+            '设计文艺演出、手工课堂、一对一陪伴等多形式活动'
+          ],
+          tags: ['志愿服务', '活动策划']
+        }]
+      }],
+      projects: [{
+        category: 'AI & 技术',
+        items: [{
+          name: '个人网站开发',
+          role: '独立开发者',
+          date: '2026年7月 – 至今',
+          desc: '借助AI完成个人网站编写，集成个人简介、项目作品集、AI探索成果等模块，作为个人数字名片。',
+          tech: ['AI辅助', 'HTML/CSS', '部署']
+        }, {
+          name: 'AI音乐创作探索',
+          role: '项目负责人',
+          date: '2026年7月 – 至今',
+          desc: '使用Suno/UDIO完成原创音乐从概念构思到成曲输出的全流程制作，探索AI工具在艺术创作领域的应用边界。',
+          tech: ['Suno', 'UDIO', 'AI生成']
+        }, {
+          name: 'AI辅助PPT生成',
+          role: '独立开发者',
+          date: '2026年7月 – 至今',
+          desc: '利用AI辅助完成演示文稿框架设计与内容排版，形成标准化工作流，框架搭建时间缩短约50%，产出可复用模板。',
+          tech: ['AI工具', 'PPT', '效率优化']
+        }]
+      }, {
+        category: '创作 & 商业',
+        items: [{
+          name: '视频剪辑接单',
+          role: '初阶剪辑师',
+          date: '2026年7月 – 至今',
+          desc: '独立承接口播、产品展示、Vlog等类型短视频订单，全流程负责剪辑与包装，客户满意度100%。',
+          tech: ['剪映', 'Premiere Pro']
+        }]
+      }],
+      skills: [{
+        group: '人工智能 & AI工具',
+        items: ['阿里达摩院AI训练师双认证', 'ChatGPT', 'Midjourney', 'Runway', 'Suno']
+      }, {
+        group: '视频创作',
+        items: ['剪映专业版', 'Premiere Pro', '商业化剪辑']
+      }, {
+        group: '教学与表达',
+        items: ['结构化教学', '课程设计', '一对一辅导']
+      }, {
+        group: '语言与办公',
+        items: ['英语（CET-4备考）', '中文母语', 'Office三件套', 'AI辅助办公']
+      }],
+      education: [{
+        school: '西南大学',
+        major: '地理科学（师范方向）',
+        period: '2026年9月入学',
+        details: [
+          '国家"211工程"重点建设高校师范类本科公费师范提前批录取',
+          '提前预习地理科学导论、自然地理学等专业课程，规划自学ArcGIS/QGIS制图软件'
+        ]
+      }, {
+        school: '平顶山一中（清北班）',
+        major: '文科',
+        period: '2023年9月 – 2026年6月',
+        details: [
+          '关键决策：基于对自身学科兴趣与思维特质的深度认知，高一下学期自主完成理科转文科的跨科转型',
+          '转型后快速适应文科思维体系，综合成绩持续稳居年级前列',
+          '连续获评"三好学生""文明学生""突出进步奖""单科第一"等多项校级荣誉'
+        ]
+      }],
+      certificates: [
+        '阿里达摩院人工智能训练师（高级）– 2026年',
+        '阿里达摩院人工智能训练师（初级）– 2026年',
+        '校级三好学生 / 文明学生 / 突出进步奖 / 单科第一（2023-2026）',
+        '计算机等级二级Python（备考中，预计2026年12月）'
+      ],
+      interests: [
+        '📚 阅读：年均20+本，涉猎地理科学、教育学、AI、人文社科',
+        '🎵 音乐：酷爱R&B，AI辅助音乐创作，暑假自学吉他入门',
+        '🎨 绘画：长期坚持，画喜欢的漫画人物',
+        '🏃‍♀️ 运动：规律健身，热爱登山、徒步等户外活动',
+        '🧠 学习：始终保持对前沿领域的好奇，持续自我迭代'
+      ]
+    };
+
+    // ============================================================
+    // RENDER FUNCTIONS
+    // ============================================================
+
+    function renderContact() {
+      const c = resume.contact;
+      const el = document.getElementById('heroContact');
+      const items = [];
+      if (c.phone) items.push({ icon: '📞', label: c.phone });
+      if (c.email) {
+        items.push({ icon: '✉️', label: c.email, copy: true });
+      }
+      if (c.address) items.push({ icon: '📍', label: c.address });
+
+      let html = '';
+      for (const it of items) {
+        if (!it.label) continue;
+        if (it.copy) {
+          html += `<span>${it.icon} ${it.label} 
+                      <button class="copy-btn" data-email="${it.label}" aria-label="复制邮箱">📋</button>
+                    </span>`;
+        } else {
+          html += `<span>${it.icon} ${it.label}</span>`;
+        }
+      }
+      el.innerHTML = html;
+
+      // copy email
+      el.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const email = this.dataset.email;
+          if (email) {
+            navigator.clipboard.writeText(email).then(() => {
+              const orig = this.textContent;
+              this.textContent = '✅';
+              setTimeout(() => { this.textContent = orig; }, 1500);
+            }).catch(() => {
+              const input = document.createElement('input');
+              input.value = email;
+              document.body.appendChild(input);
+              input.select();
+              document.execCommand('copy');
+              document.body.removeChild(input);
+              const orig = this.textContent;
+              this.textContent = '✅';
+              setTimeout(() => { this.textContent = orig; }, 1500);
+            });
+          }
+        });
+      });
+    }
+
+    function renderBadges() {
+      const el = document.getElementById('heroBadges');
+      el.innerHTML = resume.badges.map(b => `<span class="badge">${b}</span>`).join('');
+    }
+
+    function renderHighlights() {
+      const el = document.getElementById('highlights');
+      el.innerHTML = resume.highlights.map(h =>
+        `<div class="highlight-card">
+            <div class="number">${h.number}</div>
+            <div class="label">${h.label}</div>
+          </div>`
+      ).join('');
+    }
+
+    function renderTabs(containerId, data, itemRenderer, defaultTab) {
+      const container = document.getElementById(containerId);
+      const header = container.querySelector('.tabs-header');
+      const panels = container.querySelector('.tabs-panels');
+
+      if (!data || data.length === 0) {
+        header.innerHTML = '<span style="color:var(--text-muted);padding:8px 0;">暂无内容</span>';
+        panels.innerHTML = '';
+        return;
+      }
+
+      let headerHtml = '';
+      data.forEach((cat, idx) => {
+        const label = cat.category || '未分类';
+        const selected = idx === defaultTab ? 'true' : 'false';
+        headerHtml += `<button role="tab" aria-selected="${selected}" aria-controls="panel-${containerId}-${idx}" id="tab-${containerId}-${idx}" tabindex="${selected === 'true' ? '0' : '-1'}">${label}</button>`;
+      });
+      header.innerHTML = headerHtml;
+
+      let panelsHtml = '';
+      data.forEach((cat, idx) => {
+        const hidden = idx === defaultTab ? 'false' : 'true';
+        panelsHtml += `<div class="tabs-panel" role="tabpanel" aria-labelledby="tab-${containerId}-${idx}" id="panel-${containerId}-${idx}" aria-hidden="${hidden}">${itemRenderer(cat.items)}</div>`;
+      });
+      panels.innerHTML = panelsHtml;
+
+      const buttons = header.querySelectorAll('button');
+      const panelEls = panels.querySelectorAll('.tabs-panel');
+
+      function activateTab(idx) {
+        buttons.forEach((btn, i) => {
+          const isActive = i === idx;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          btn.setAttribute('tabindex', isActive ? '0' : '-1');
+          if (isActive) btn.focus();
+        });
+        panelEls.forEach((p, i) => {
+          p.setAttribute('aria-hidden', i === idx ? 'false' : 'true');
+        });
+      }
+
+      buttons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => activateTab(idx));
+        btn.addEventListener('keydown', (e) => {
+          const count = buttons.length;
+          let newIdx = idx;
+          if (e.key === 'ArrowRight') newIdx = (idx + 1) % count;
+          else if (e.key === 'ArrowLeft') newIdx = (idx - 1 + count) % count;
+          else return;
+          e.preventDefault();
+          activateTab(newIdx);
+        });
+      });
+
+      activateTab(defaultTab || 0);
+    }
+
+    function renderExpItems(items) {
+      if (!items || items.length === 0) return '<p style="color:var(--text-muted);">暂无记录</p>';
+      return `<div class="card-list">${items.map(item => `
+            <div class="card-item">
+              <div class="header">
+                <span class="title">${item.title}</span>
+                <span class="org">${item.org}</span>
+                <span class="date">${item.date}</span>
+              </div>
+              <ul>${item.details.map(d => `<li>${d}</li>`).join('')}</ul>
+              ${item.tags && item.tags.length ? `<div class="tags">${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
+            </div>
+          `).join('')}</div>`;
+    }
+
+    function renderProjItems(items) {
+      if (!items || items.length === 0) return '<p style="color:var(--text-muted);">暂无项目</p>';
+      return `<div class="project-grid">${items.map(item => `
+            <div class="project-card">
+              <div class="name">${item.name}</div>
+              <div class="role">${item.role} · ${item.date}</div>
+              <div class="desc">${item.desc}</div>
+              ${item.tech && item.tech.length ? `<div class="tech">${item.tech.map(t => `<span>${t}</span>`).join('')}</div>` : ''}
+            </div>
+          `).join('')}</div>`;
+    }
+
+    function renderSkills() {
+      const el = document.getElementById('skillsGrid');
+      el.innerHTML = resume.skills.map(sg => `
+            <div class="skill-group">
+              <div class="group-name">${sg.group}</div>
+              <div class="items">${sg.items.map(it => `<span class="pill">${it}</span>`).join('')}</div>
+            </div>
+          `).join('');
+    }
+
+    function renderEducation() {
+      const el = document.getElementById('eduGrid');
+      el.innerHTML = resume.education.map(edu => `
+            <div class="edu-card">
+              <div class="school">${edu.school}</div>
+              <div class="major">${edu.major}</div>
+              <div class="period">${edu.period}</div>
+              <ul>${edu.details.map(d => `<li>${d}</li>`).join('')}</ul>
+            </div>
+          `).join('');
+    }
+
+    function renderCerts() {
+      const el = document.getElementById('certsList');
+      el.innerHTML = resume.certificates.map(c => `<span class="cert-item">${c}</span>`).join('');
+    }
+
+    function renderInterests() {
+      const el = document.getElementById('interestsGrid');
+      el.innerHTML = resume.interests.map(tag => `<span class="interest-tag">${tag}</span>`).join('');
+    }
+
+    // ============================================================
+    // THEME
+    // ============================================================
+    function getTheme() {
+      return document.documentElement.getAttribute('data-theme') || 'light';
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const icon = document.getElementById('themeIcon');
+      icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      try { localStorage.setItem('theme', theme); } catch (_) {}
+    }
+
+    function toggleTheme() {
+      setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+    }
+
+    function initTheme() {
+      let stored = 'light';
+      try { stored = localStorage.getItem('theme') || 'light'; } catch (_) {}
+      const prefers = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      setTheme(stored === 'dark' ? 'dark' : 'light');
+    }
+
+    // ============================================================
+    // NAV / BACK TOP / PRINT
+    // ============================================================
+    function initNav() {
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      hamburger.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        hamburger.setAttribute('aria-expanded', open);
+      });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    function initBackTop() {
+      document.getElementById('backTop').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    function initPrint() {
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+    }
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', function() {
+      // 填充 bio
+      document.getElementById('heroBio').textContent = resume.bio;
+
+      renderContact();
+      renderBadges();
+      renderHighlights();
+      renderTabs('expTabs', resume.experience, renderExpItems, 0);
+      renderTabs('projTabs', resume.projects, renderProjItems, 0);
+      renderSkills();
+      renderEducation();
+      renderCerts();
+      renderInterests();
+
+      initTheme();
+      document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+      initNav();
+      initBackTop();
+      initPrint();
+
+      // Smooth anchor scroll
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === '#') return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      console.log('✅ 简历网站加载完成');
+    });
+  </script>
+
+</body>
+</html>
